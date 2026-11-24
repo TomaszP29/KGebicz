@@ -1,0 +1,58 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main{
+    static final int N = 50;
+
+    static void wypelnijTablice(int[] tab){
+        Random losuj = new Random();
+
+        for(int i = 0;i < N; i++){
+            tab[i] = losuj.nextInt(100) + 1;
+        }
+    }
+
+    static int szukaj(int[] tab,int szukana){
+        tab[N] = szukana;
+        int i = 0;
+
+        while (tab[i] != szukana){
+            i++;
+        }
+
+        if(i==N){
+            return -1;
+        }
+        return i;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int[] tab = new int[N + 1];
+
+        wypelnijTablice(tab);
+
+        System.out.println("Podaj liczbe do wyszukania (1-100): ");
+        int szukana = scanner.nextInt();
+
+        System.out.println("Zawartość tablic: ");
+
+        for (int i = 0; i < N; i++) {
+            System.out.print(tab[i]);
+            if (i < N - 1) {
+                System.out.print(",");
+            }
+        }
+        int wynik = szukaj(tab, szukana);
+
+        System.out.println("Szukana liczba: " + szukana);
+
+        if (wynik == -1) {
+            System.out.println("Nie znaleziono szukanej wartosci w tablicy");
+        } else {
+            System.out.println("Znaleziono liczbe pod indeksem: " + wynik);
+        }
+        scanner.close();
+    }
+}
